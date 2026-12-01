@@ -72,6 +72,24 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]
   },
+  async redirects() {
+    return [
+      {
+        // Les alias .vercel.app de production (jprudent.vercel.app et
+        // l'ancien jprudent-portfolio.vercel.app) servent encore le site en
+        // 200 → contenu dupliqué face au domaine canonique. On force une
+        // redirection permanente (308) vers www.jprudent.xyz, chemin préservé.
+        //
+        // L'ancrage ^…$ limite la règle à ces deux hôtes exacts : les
+        // déploiements de preview (autres sous-domaines *.vercel.app) ne sont
+        // pas redirigés et restent testables.
+        source: "/:path*",
+        has: [{ type: "host", value: "^jprudent(-portfolio)?\\.vercel\\.app$" }],
+        destination: "https://www.jprudent.xyz/:path*",
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig
