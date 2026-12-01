@@ -39,7 +39,7 @@ alter table admin_emails enable row level security;
 -- Aucune policy => la table est inaccessible via l'API (PostgREST). Voulu.
 
 -- 👉 REMPLACE par ton email de connexion admin :
-insert into admin_emails (email) values ('jeanprudent03@gmail.com')
+insert into admin_emails (email) values ('jeanprudent120@gmail.com')
 on conflict do nothing;
 
 create or replace function is_admin()
