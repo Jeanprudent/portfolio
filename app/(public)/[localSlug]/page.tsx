@@ -5,6 +5,7 @@ import { LocalSeoPage } from "@/components/local/LocalSeoPage"
 import { resolveLocalSlug, localPath, localTitle } from "@/lib/local-seo"
 import { getLocalVilles } from "@/lib/supabase-data"
 import { absoluteUrl, SITE_URL } from "@/lib/site"
+import { jsonLdHtml } from "@/lib/json-ld"
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact-info"
 
 // Rendu à la demande : une ville activée dans /gestion/zones apparaît sans
@@ -97,9 +98,9 @@ export default async function Page({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbLd) }} />
       <LocalSeoPage expertiseSlug={e.slug} ville={v} />
     </>
   )

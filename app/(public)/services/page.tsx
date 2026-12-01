@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { SERVICES } from "@/data/portfolio-data"
 import { serviceSlug } from "@/lib/slug"
 import { absoluteUrl, SITE_URL } from "@/lib/site"
+import { jsonLdHtml } from "@/lib/json-ld"
 import { getLocalVilles } from "@/lib/supabase-data"
 import { ServicesIndex } from "@/components/services/ServicesIndex"
 
@@ -49,8 +50,8 @@ export default async function Page() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(itemListLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbLd) }} />
       <ServicesIndex villes={villes} />
     </>
   )

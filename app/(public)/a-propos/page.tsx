@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { AProposContent } from "@/components/about/AProposContent"
 import { getPortfolioConfig } from "@/lib/supabase-data"
 import { absoluteUrl, SITE_URL } from "@/lib/site"
+import { jsonLdHtml } from "@/lib/json-ld"
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact-info"
 
 export const dynamic = "force-dynamic"
@@ -47,8 +48,8 @@ export default async function Page() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(personLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbLd) }} />
       <AProposContent config={config} />
     </>
   )

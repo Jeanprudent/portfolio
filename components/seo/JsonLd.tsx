@@ -1,4 +1,5 @@
 import { absoluteUrl, SITE_URL } from "@/lib/site"
+import { jsonLdHtml } from "@/lib/json-ld"
 import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE } from "@/lib/contact-info"
 import { datePublication } from "@/lib/utils"
 import type { Service, BlogPost } from "@/types/portfolio"
@@ -39,9 +40,9 @@ function Script({ data }: { data: unknown }) {
   return (
     <script
       type="application/ld+json"
-      // Contenu maîtrisé, sérialisé par JSON.stringify : les caractères
-      // spéciaux sont échappés, aucune saisie utilisateur n'est injectée brute.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // jsonLdHtml échappe « < » : une valeur contenant « </script> » ne peut
+      // pas refermer la balise (JSON.stringify seul ne le ferait pas).
+      dangerouslySetInnerHTML={{ __html: jsonLdHtml(data) }}
     />
   )
 }
