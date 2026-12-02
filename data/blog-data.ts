@@ -4,6 +4,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "1",
     title: "7 erreurs qui tuent le taux de conversion de votre site web",
+    seo_title: "7 erreurs qui tuent la conversion de votre site",
     slug: "erreurs-taux-conversion-site-web",
     excerpt:
       "Un site web magnifique peut quand même échouer à convertir. Voici les 7 erreurs les plus communes, et comment les corriger rapidement.",
@@ -35,6 +36,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "2",
     title: "SEO en 2025 : les 5 facteurs qui comptent vraiment pour Google",
+    seo_title: "SEO 2025 : les 5 facteurs qui comptent pour Google",
     slug: "seo-2025-facteurs-google",
     excerpt:
       "L'algorithme de Google évolue constamment. Voici les 5 facteurs SEO prioritaires en 2025 pour améliorer votre positionnement durablement.",
@@ -66,6 +68,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "3",
     title: "Automatisation n8n : comment j'ai économisé 10h par semaine pour un client",
+    seo_title: "Automatisation n8n : 10h gagnées par semaine",
     slug: "automatisation-n8n-workflow",
     excerpt:
       "Un cas concret d'automatisation avec n8n : comment j'ai relié les formulaires, les emails et le CRM d'une PME pour économiser 10 heures de travail manuel par semaine.",

@@ -214,6 +214,7 @@ export type Database = {
         Row: {
           id: string
           title: string
+          seo_title: string | null
           slug: string
           content: string
           excerpt: string
@@ -226,6 +227,7 @@ export type Database = {
         }
         Insert: {
           title: string
+          seo_title?: string | null
           slug: string
           content?: string
           excerpt?: string
@@ -236,6 +238,7 @@ export type Database = {
         }
         Update: {
           title?: string
+          seo_title?: string | null
           slug?: string
           content?: string
           excerpt?: string

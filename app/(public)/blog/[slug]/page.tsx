@@ -27,10 +27,12 @@ export async function generateMetadata({
 
   const path = `/blog/${post.slug}`
 
-  // Le gabarit « %s | Jean Prudent » du layout ajoute 15 caractères : au-delà
-  // de 45 ici, le titre est tronqué dans les résultats Google.
+  // Balise <title> : on privilégie `seo_title` (court, migration 010) et on
+  // retombe sur `title` sinon. Le gabarit « %s | Jean Prudent » ajoute 15
+  // caractères, donc viser ≤ 55 ici pour rester sous 70. Le H1 et les titres
+  // de partage (OG/Twitter) gardent le `title` complet.
   return {
-    title: post.title,
+    title: post.seo_title?.trim() || post.title,
     description: post.excerpt,
     alternates: { canonical: path },
     openGraph: {

@@ -90,6 +90,12 @@ export interface Testimonial {
 export interface BlogPost {
   id: string
   title: string
+  /**
+   * Titre court pour la balise <title> uniquement (≤ 55 car. : le gabarit
+   * « %s | Jean Prudent » ajoute 15 car. → total ≤ 70). NULL/absent => on
+   * retombe sur `title`. N'affecte jamais le H1 affiché (voir migration 010).
+   */
+  seo_title?: string | null
   slug: string
   content: string
   excerpt: string

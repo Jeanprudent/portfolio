@@ -70,7 +70,7 @@ function PostForm({
   post?: BlogPost; isNew: boolean; onSave: (p: BlogPost) => void; onCancel: () => void
 }) {
   const [form, setForm] = useState<BlogPost>(
-    post ?? { id: "", title: "", slug: "", excerpt: "", content: "", cover_url: "", tags: [], published: false, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
+    post ?? { id: "", title: "", seo_title: "", slug: "", excerpt: "", content: "", cover_url: "", tags: [], published: false, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
   )
   const [tagInput, setTagInput] = useState("")
   const [saving, setSaving] = useState(false)
@@ -130,7 +130,7 @@ function PostForm({
    */
   const messageErreur = (error: { code?: string; message: string }) =>
     error.code === "42703" || error.code === "PGRST204"
-      ? "Colonne manquante : executez supabase/migrations/008_blog_published_at.sql dans le SQL Editor Supabase."
+      ? "Colonne manquante : executez les migrations du dossier supabase/migrations (008_blog_published_at.sql et 010_blog_seo_title.sql) dans le SQL Editor Supabase."
       : error.message
 
   const save = async (published: boolean) => {
@@ -139,6 +139,7 @@ function PostForm({
     setSaving(true)
     const payload = {
       title: form.title, slug: form.slug || slugify(form.title), content: form.content,
+      seo_title: form.seo_title?.trim() || null,
       excerpt: form.excerpt, cover_url: form.cover_url || null, tags: form.tags, published,
       // Horodatee au premier passage en ligne seulement : depublier puis
       // republier ne doit pas reecrire l'histoire de l'article.
@@ -232,6 +233,39 @@ function PostForm({
           style={{ borderColor: "rgba(255,255,255,0.1)" }} />
         <input type="text" value={form.slug} onChange={(e) => set("slug")(e.target.value)} placeholder="slug-de-l-article"
           className="mt-1.5 w-full px-0 py-1 text-xs font-mono text-white/30 placeholder:text-white/15 focus:outline-none bg-transparent" />
+      </div>
+
+      {/*
+        Titre SEO : alimente la balise <title> (gabarit « %s | Jean Prudent »,
+        +15 car.). Laisse vide => on retombe sur le titre ci-dessus. Le compteur
+        affiche la longueur reelle de la <title> finale ; vise <= 70.
+      */}
+      <div>
+        <label htmlFor="seo_title" className="block text-xs font-medium uppercase tracking-wide text-white/50 mb-1.5">
+          Titre SEO <span className="text-white/30 normal-case">(balise &lt;title&gt;, optionnel)</span>
+        </label>
+        {(() => {
+          const effectif = (form.seo_title?.trim() || form.title).length + " | Jean Prudent".length
+          const trop = effectif > 70
+          return (
+            <>
+              <input
+                id="seo_title"
+                type="text"
+                value={form.seo_title || ""}
+                onChange={(e) => set("seo_title")(e.target.value)}
+                placeholder={form.title ? `Par défaut : ${form.title}` : "Titre court optimisé pour Google…"}
+                className="w-full h-11 px-4 rounded-xl text-sm text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-[rgba(255, 122, 26,0.5)] transition-all duration-200"
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}
+              />
+              <p className={`mt-1.5 flex items-center gap-1 text-xs ${trop ? "text-amber-300" : "text-white/40"}`}>
+                <Icon icon={trop ? "line-md:alert-twotone" : "line-md:confirm-circle"} width={12} className="shrink-0" />
+                {effectif} / 70 caractères dans la balise &lt;title&gt; (suffixe « | Jean Prudent » inclus)
+                {trop && " — trop long, Google risque de le tronquer."}
+              </p>
+            </>
+          )
+        })()}
       </div>
 
       <div>

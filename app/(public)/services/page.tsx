@@ -10,7 +10,7 @@ import { ServicesIndex } from "@/components/services/ServicesIndex"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Services : sites web, SEO & automatisation à Cotonou",
+  title: "Services web, SEO & automatisation à Cotonou",
   description:
     "Création de sites web sur mesure, référencement naturel, maintenance WordPress et automatisation. Prestations pour PME, artisans et entrepreneurs à Cotonou et au Bénin.",
   alternates: { canonical: "/services" },
