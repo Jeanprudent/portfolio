@@ -76,7 +76,7 @@ export function AboutSection({ config }: { config?: PortfolioConfig | null }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={config.avatar_url}
-                    alt={config.site_name || "Jean Prudent"}
+                    alt={`${config.site_name || "Jean Prudent IDOHOU"}, développeur web et consultant SEO au Bénin`}
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 ) : (

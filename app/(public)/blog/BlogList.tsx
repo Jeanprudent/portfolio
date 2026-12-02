@@ -135,7 +135,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
                     {post.cover_url ? (
                       <SafeImage
                         src={post.cover_url}
-                        alt={post.title}
+                        alt={`Illustration de l’article : ${post.title}`}
                         sizes="(min-width: 768px) 50vw, 100vw"
                         className="object-cover"
                       />

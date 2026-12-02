@@ -87,7 +87,7 @@ export function AProposContent({ config }: { config?: PortfolioConfig | null }) 
             <div className="relative aspect-square rounded-3xl overflow-hidden border border-(--glass-border) bg-(--bg-secondary)">
               {config?.avatar_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={config.avatar_url} alt="Jean Prudent IDOHOU" className="absolute inset-0 w-full h-full object-cover" />
+                <img src={config.avatar_url} alt="Jean Prudent IDOHOU, développeur web et consultant SEO à Cotonou, Bénin" className="absolute inset-0 w-full h-full object-cover" />
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[linear-gradient(135deg,rgba(255,122,26,0.15),rgba(18,18,18,0.08))]">
                   <Icon icon="line-md:person-twotone" width={88} className="text-primary opacity-70" />

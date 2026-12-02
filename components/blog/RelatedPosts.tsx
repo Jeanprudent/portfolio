@@ -27,7 +27,7 @@ export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
                 {post.cover_url ? (
                   <SafeImage
                     src={post.cover_url}
-                    alt=""
+                    alt={`Illustration de l’article : ${post.title}`}
                     sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />

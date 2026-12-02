@@ -80,7 +80,7 @@ function StackedServiceCard({
             {image ? (
               <Image
                 src={image}
-                alt={service.title}
+                alt={`${service.title} — service web proposé par Jean Prudent au Bénin`}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
