@@ -62,7 +62,7 @@ const FONT_VARIABLES = FONTS.map((f) => f.variable).join(" ")
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Développeur Web, SEO & Automatisation au Bénin | Jean Prudent IDOHOU",
+    default: "Jean Prudent IDOHOU | Développeur web, SEO & automatisation au Bénin",
     template: "%s | Jean Prudent",
   },
   description:
@@ -75,7 +75,13 @@ export const metadata: Metadata = {
     "WordPress",
     "SEO",
     "Bénin",
+    "Cotonou",
+    "Porto-novo",
+    "Sèmè-Podji",
     "Automatisation",
+    "IA",
+    "Vibecoding",
+    "Claude code",
     "création site web",
   ],
   authors: [{ name: "Jean Prudent IDOHOU" }],
@@ -83,14 +89,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    title: "Développeur Web, Consultant SEO & Automatisation | Jean Prudent IDOHOU",
+    title: "Jean Prudent IDOHOU | Développeur Web, SEO & Automatisation IA",
     description:
       "Sites web performants, élégants et optimisés pour le SEO. Spécialisé PME/TPE.",
     siteName: "Jean Prudent",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Développeur Web & Designer web | Jean Prudent IDOHOU",
+    title: "Jean Prudent IDOHOU | Développeur Web & Designer web",
     description: "Sites web performants, élégants et optimisés pour le SEO.",
   },
   robots: {
@@ -131,9 +137,21 @@ export default async function RootLayout({
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);} 
+            function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-XLR3RZBL4D');
+          `}
+        </Script>
+        {/* Microsoft Clarity (cartes de chaleur + enregistrements de session).
+            Le bootstrap officiel injecte lui-même le tag depuis clarity.ms ;
+            les domaines sont autorisés dans la CSP (script-src / connect-src). */}
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "zmoxt7f0vg");
           `}
         </Script>
       </head>

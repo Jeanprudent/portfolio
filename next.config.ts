@@ -19,6 +19,13 @@ const GA_CONNECT = [
   "https://*.analytics.google.com",
 ].join(" ")
 
+// Microsoft Clarity : le bootstrap (layout.tsx) injecte le tag depuis
+// clarity.ms, qui charge à son tour des scripts sur le même domaine, puis
+// envoie cartes de chaleur et enregistrements de session vers *.clarity.ms et
+// c.bing.com. Sans ces origines dans la CSP, Clarity échoue en silence.
+const CLARITY_SCRIPT = "https://*.clarity.ms"
+const CLARITY_CONNECT = "https://*.clarity.ms https://c.bing.com"
+
 // Volontairement absents : `https://stats.g.doubleclick.net` et
 // `https://www.google.com`, sollicités uniquement quand Google Signals
 // (personnalisation publicitaire) est activé sur la propriété GA. La mesure
@@ -32,11 +39,11 @@ const GA_CONNECT = [
 // contre le XSS — la CSP est une seconde barrière (defense in depth).
 const csp = [
   `default-src 'self'`,
-  `script-src 'self' 'unsafe-inline' ${GA_SCRIPT}${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${GA_SCRIPT} ${CLARITY_SCRIPT}${isDev ? " 'unsafe-eval'" : ""}`,
   `style-src 'self' 'unsafe-inline'`,
   `img-src 'self' data: blob: https:`,
   `font-src 'self' data:`,
-  `connect-src 'self' ${SUPABASE} ${ICONIFY} ${TRANSLATE} ${GA_CONNECT}${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${SUPABASE} ${ICONIFY} ${TRANSLATE} ${GA_CONNECT} ${CLARITY_CONNECT}${isDev ? " ws:" : ""}`,
   `frame-ancestors 'none'`,
   `base-uri 'self'`,
   `form-action 'self'`,
